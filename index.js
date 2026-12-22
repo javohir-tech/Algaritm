@@ -1,19 +1,20 @@
-const obj_1 = {
-    name: "Javohir",
-    age: 22,
-    adress: {
-        city: "Angren"
-    },
-    greet() { return "Salom" },
-    last_name: undefined
+// high order function 2 shartdan birini bajarishi kerak 
+// 1. funksiya qabul qiladi
+// 2. funksiya qaytaradi  
+
+// high order function
+function ishla(fn){
+    fn()
 }
 
-// const obj_2 = structuredClone(obj_1)
-const obj_3 = JSON.parse(JSON.stringify(obj_1))
 
-console.log(obj_3)
-// obj_2.age = 23 
-// obj_2.adress.city = "Tashkent"
+// high order function
+function multiplier(n) {
+    return x => x * n
+}
 
-console.log(obj_1)
-// console.log(obj_2)
+const douple = multiplier(2)
+
+
+// douple callback function 
+console.log([1, 2, 3].map(douple))
