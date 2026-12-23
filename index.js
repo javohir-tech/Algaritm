@@ -1,20 +1,7 @@
-// high order function 2 shartdan birini bajarishi kerak 
-// 1. funksiya qabul qiladi
-// 2. funksiya qaytaradi  
+let arr = ["Josh","John", "Steve", "Alex", "Tom", "Jerry"];
+const [firstEmp , , ThirdEmp, ...ohters] = arr
 
-// high order function
-function ishla(fn){
-    fn()
-}
+console.log(firstEmp)
+console.log(ThirdEmp)
+console.log(ohters)
 
-
-// high order function
-function multiplier(n) {
-    return x => x * n
-}
-
-const douple = multiplier(2)
-
-
-// douple callback function 
-console.log([1, 2, 3].map(douple))
