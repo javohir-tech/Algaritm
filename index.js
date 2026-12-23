@@ -1,7 +1,6 @@
-let arr = ["Josh","John", "Steve", "Alex", "Tom", "Jerry"];
-const [firstEmp , , ThirdEmp, ...ohters] = arr
+let user = { name: "Josh", address: { country: "Uzb", city: "Tashkent" } };
 
-console.log(firstEmp)
-console.log(ThirdEmp)
-console.log(ohters)
-
+const { name, address: { country, city } } = user
+console.log(name)
+console.log(country)
+console.log(city)
