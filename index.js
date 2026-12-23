@@ -1,15 +1,22 @@
-function expect(n) {
+function createCounter(init) {
+    let count = init
     return {
-        toBe: (val) => {
-            if (val === n) return true
-            else throw new Error("Not Equal")
+        increment: () => {
+            count++
+            return count
         },
-        notToBe: (val) => {
-            if (val !== n) return true
-            else throw new Error("Equal")
-        }
+        decrement: () => {
+            count--
+            return count
+        },
+        reset: () => {
+            count = init  
+            return count
+        },
     }
 }
-console.log(expect(5).toBe(5))
-// console.log(expect(5).toBe(null))
-console.log(expect(5).notToBe(null))
+
+const counter = createCounter(5)
+console.log(counter.increment())
+console.log(counter.reset())
+console.log(counter.decrement())
