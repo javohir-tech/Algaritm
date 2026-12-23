@@ -1,22 +1,20 @@
-function createCounter(init) {
-    let count = init
-    return {
-        increment: () => {
-            count++
-            return count
-        },
-        decrement: () => {
-            count--
-            return count
-        },
-        reset: () => {
-            count = init  
-            return count
-        },
-    }
+const name = "global"
+
+function print() {
+    console.log(name)
 }
 
-const counter = createCounter(5)
-console.log(counter.increment())
-console.log(counter.reset())
-console.log(counter.decrement())
+
+function run() {
+    const name = "run ichida"
+
+    // function print() {
+    //     console.log(name)
+    // }
+
+
+    print()
+
+}
+
+run()
