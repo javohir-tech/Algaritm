@@ -1,9 +1,10 @@
-function myFunction(){
-    setTimeout(()=>{
-        console.log(this.name)
-    } , 100)
-}
+const myPromise = new Promise((resolve, reject) => {
+    fetch('https://jsonplaceholder.typicode.com/posts')
+        .then(response => response.json())
+        .then(json => resolve(json))
+        .catch(err => reject(err))
+})
 
-const obj = {name : "Javohir"}
-
-myFunction.call(obj)
+myPromise
+    .then(res => console.log(res))
+    .catch(err => console.log(err)) 
