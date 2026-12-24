@@ -1,5 +1,9 @@
-const btn = document.querySelector("#my-button")
+function myFunction(){
+    setTimeout(()=>{
+        console.log(this.name)
+    } , 100)
+}
 
-btn.addEventListener("click" , function(){
-    console.log(this)
-})
+const obj = {name : "Javohir"}
+
+myFunction.call(obj)
