@@ -1,20 +1,4 @@
-const name = "global"
-
-function print() {
-    console.log(name)
-}
-
-
-function run() {
-    const name = "run ichida"
-
-    // function print() {
-    //     console.log(name)
-    // }
-
-
-    print()
-
-}
-
-run()
+console.log(this === module.exports)
+console.log(this === global)
+this.name = "Ali"
+console.log(module.exports)
