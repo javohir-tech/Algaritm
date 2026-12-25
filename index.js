@@ -1,18 +1,16 @@
-const arr = [1, 2, 3, 4]
-const init = 0
+const functions = [x => x + 1, x => x * x, x => 2 * x]
 
-function sum(accum, curr) {
-    return accum + curr
-}
+function compose(functions) {
+    let res 
+    return function (x) {
+        res = x
+        for(let func of functions.reverse()){
+            res = func(res)
+        }
 
-
-function reduce(arr, fn, init) {
-    let sum = init
-    for (let i = 0; i < arr.length; i++) {
-        sum = fn(sum, arr[i])
+        return res
     }
-
-    return sum
 }
 
-console.log(reduce(arr, sum, init))
+const fn = compose(functions)
+console.log(fn(4))
