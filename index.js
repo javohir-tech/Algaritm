@@ -1,22 +1,25 @@
-const bool = true
+const getPosts = async () =>{
+    try {
+        const posts = await fetch("https://jsonplaceholder.typicode.com/posts/1")
+        return await posts.json()
+    } catch (error) {
+        return error
+    }
+}
 
-const prom1 = new Promise((res, rej) => {
-    if (false) res("bajarildi")
-    else rej("bajarilmadi!!!")
-})
+const getUsers = async () =>{
+    try {
+        const users = await fetch("https://jsonplaceholder.typicode.com/users/1")
+        return await users.json()
+    } catch (error) {
+        return error
+    }
+}
 
-const prom2 = new Promise((res, rej) => {
-    if (bool) res("bajarildi eeeeeee")
-    else rej("bajarilmadi!!!")
-})
+async function getData(){
+    const [posts , users] = await Promise.all([getPosts() , getUsers()])
+    console.log(posts)
+    console.log(users)
+}
 
-const prom3 = new Promise((res, rej) => {
-    if (bool) res("bajarildi")
-    else rej("bajarilmadi!!!")
-})
-
-const resArray = Promise.race([prom1, prom2, prom3])
-
-resArray
-    .then(data => console.log(data))
-    .catch(err => console.log(err))
+getData()
