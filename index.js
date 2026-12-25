@@ -1,16 +1,22 @@
-const functions = [x => x + 1, x => x * x, x => 2 * x]
+function fn(a, b, c) {
+    return a + b + c
+}
 
-function compose(functions) {
-    let res 
-    return function (x) {
-        res = x
-        for(let func of functions.reverse()){
-            res = func(res)
-        }
+const arr_1 = [1, 2, 3]
+const arr_2 = [2, 3, 6]
 
-        return res
+function once(fn) {
+    let call = 0
+
+    return function (...args) {
+        const res = fn(...args)
+        call++
+        if (call > 1) return undefined
+        else return res
     }
 }
 
-const fn = compose(functions)
-console.log(fn(4))
+
+const onceFn = once(fn)
+console.log(onceFn(...arr_1))
+console.log(onceFn(...arr_2))
