@@ -1,22 +1,31 @@
-function fn(a, b, c) {
-    return a + b + c
+let callCount = 0
+
+function sum(a, b) {
+    callCount += 1
+    return a + b
 }
 
-const arr_1 = [1, 2, 3]
-const arr_2 = [2, 3, 6]
+const faktorial = (n) => (n <= 1) ? 1 : (n * faktorial(n - 1));
 
-function once(fn) {
-    let call = 0
+function memoize(fn) {
+    const map = new Map()
 
     return function (...args) {
-        const res = fn(...args)
-        call++
-        if (call > 1) return undefined
-        else return res
+        const strRes = [...args].join()
+        if (!map.has(strRes)) {
+            const res = fn(...args)
+            map.set(strRes, res)
+            return res
+        } else {
+            return map.get(strRes)
+        }
     }
 }
 
 
-const onceFn = once(fn)
-console.log(onceFn(...arr_1))
-console.log(onceFn(...arr_2))
+const memoizeFn = memoize(sum)
+console.log(memoizeFn(2, 2))
+console.log(memoizeFn(2, 2))
+console.log(callCount)
+console.log(memoizeFn(1, 2))
+console.log(callCount)
