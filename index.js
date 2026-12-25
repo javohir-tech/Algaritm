@@ -1,21 +1,18 @@
-const arr = [0, 10, 20, 30]
+const arr = [1, 2, 3, 4]
+const init = 0
 
-function greaterThan10(n) {
-    return n > 10
+function sum(accum, curr) {
+    return accum + curr
 }
 
-function firstIndex(n, i) { return i === 0; }
 
-function filter(arr, callback) {
-    const res = []
+function reduce(arr, fn, init) {
+    let sum = init
     for (let i = 0; i < arr.length; i++) {
-        if (callback(arr[i], i)) {
-            res.push(arr[i])
-        }
+        sum = fn(sum, arr[i])
     }
 
-    return res
+    return sum
 }
 
-console.log(filter(arr, greaterThan10))
-console.log(filter(arr, firstIndex))
+console.log(reduce(arr, sum, init))
