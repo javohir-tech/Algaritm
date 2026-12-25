@@ -1,20 +1,22 @@
-async function createUser(token) {
-    try {
-        const response = await fetch("/api/users", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`,
-            },
-            body: JSON.stringify({ name: "javohir" })
-        })
+const bool = true
 
-        if(!response.ok){
-            throw new Error(`Server Xatosi :  ${response.status}`)
-        }
-        const data = await response.json()
-        console.log(data)
-    } catch (error) {
-        console.log(error.message)
-    }
-}
+const prom1 = new Promise((res, rej) => {
+    if (false) res("bajarildi")
+    else rej("bajarilmadi!!!")
+})
+
+const prom2 = new Promise((res, rej) => {
+    if (bool) res("bajarildi eeeeeee")
+    else rej("bajarilmadi!!!")
+})
+
+const prom3 = new Promise((res, rej) => {
+    if (bool) res("bajarildi")
+    else rej("bajarilmadi!!!")
+})
+
+const resArray = Promise.race([prom1, prom2, prom3])
+
+resArray
+    .then(data => console.log(data))
+    .catch(err => console.log(err))
