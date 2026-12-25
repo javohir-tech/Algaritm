@@ -1,21 +1,21 @@
-function plusone(n) {
-    return n + 1
+const arr = [0, 10, 20, 30]
+
+function greaterThan10(n) {
+    return n > 10
 }
 
-function plusI(n, i) {
-    return n + i
-}
+function firstIndex(n, i) { return i === 0; }
 
-const arr = [1, 2, 3]
-
-function map(arr, callback) {
+function filter(arr, callback) {
     const res = []
     for (let i = 0; i < arr.length; i++) {
-        res.push(callback(arr[i] , i))
+        if (callback(arr[i], i)) {
+            res.push(arr[i])
+        }
     }
 
     return res
 }
 
-console.log(map(arr, plusone))
-console.log(map(arr, plusI))
+console.log(filter(arr, greaterThan10))
+console.log(filter(arr, firstIndex))
