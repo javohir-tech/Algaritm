@@ -1,49 +1,28 @@
-class TimeLimitedCache {
-    constructor() {
-        this.cache = new Map()
-    }
+const start = performance.now()
 
-    set(key, value, duration) {
-        const item = this.cache.get(key)
-        const exists = Boolean(item) && item.duration >= Date.now()
+function fn(...args) {
+    const diff = Math.floor(performance.now() - start)
+    console.log([{ "t": diff, inputs: [...args] }])
+}
 
-        this.cache.set(key, { value, duration: Date.now() + duration })
-        return exists
-    }
+function debounce(fn, t) {
+    let timer
+    return function (...args) {
+        clearTimeout(timer)
 
-    get(key) {
-        const value = this.cache.get(key)
-        if (value && value.duration >= Date.now()) {
-            return value.value
-        }
+        timer = setTimeout(() => {
 
-        return -1
-    }
+            fn(...args)
 
-    count() {
-        let c = 0
-        for (let [_, item] of this.cache.entries()) {
-            if (item.duration >= Date.now()) {
-                c++
-            }
-        }
-
-        return c
+        }, t)
     }
 }
 
-
-const cache = new TimeLimitedCache()
-cache.set(1, 42, 100)
+const log = debounce(fn, 50)
 setTimeout(() => {
-    console.log(cache.get(1))
+    log(2)
 }, 50)
-setTimeout(() => {
 
-    console.log(
-        cache.count()
-    )
-}, 50);
 setTimeout(() => {
-    console.log(cache.get(1))
-}, 150)
+    log(3)
+}, 75)
