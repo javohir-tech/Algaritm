@@ -1,32 +1,21 @@
-const result = []
-
-const fn = (x) => x * 2
-const t = 35
-const args = [4]
-const cancelTimeMs = 190
-
-const start = performance.now()
-
-function log(...args) {
-    const diff = Math.floor(performance.now() - start)
-    result.push({ "time": diff, "returned": fn(...args) })
+async function fn(n) {
+    await new Promise(res => setTimeout(res, 100))
+    return n * n
 }
 
+const t = 50
+const start = performance.now()
 
-function cancellable(fn, args, t) {
-    fn(...args)
-    const timer = setInterval(() => fn(...args), t)
 
-    return function () {
-        clearInterval(timer)
+function timeLimit(fn, t) {
+
+    return async function (...args) {
+        return Promise.race([fn(...args), new Promise((_, reject) => setTimeout(() => reject("Time Limit Exceeded"), t))])
     }
 }
 
-const cancelFn = cancellable(log, args, t)
+const limited = timeLimit(fn, t)
 
-setTimeout(cancelFn, cancelTimeMs)
-
-
-setTimeout(() => {
-    console.log(result);
-}, cancelTimeMs + t + 15)
+limited(5)
+    .then(res => console.log({ "resolved": res, "time": Math.floor(performance.now() - start) }))
+    .catch(err => console.log({ "rejected": err, "time": Math.floor(performance.now() - start) }))                              
