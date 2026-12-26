@@ -1,13 +1,12 @@
-function isEmpty(obj) {
-    if (Array.isArray(obj) && obj.length !== 0) {
-        return false
-    } else if (typeof obj === "object" && obj !== null && Object.keys(obj).length !== 0) {
-        return false
+function chunk(arr, size) {
+    const result = []
+    while (arr.length !== 0) {
+        result.push(arr.splice(0, size))
     }
 
-    return true
+    return result
 }
 
-const obj = [null, false, 0]
+arr = [1,9,6,3,2], size = 3
 
-console.log(isEmpty(obj))
+console.log(chunk(arr , size))
