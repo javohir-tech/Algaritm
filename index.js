@@ -1,28 +1,25 @@
-const start = performance.now()
-
-function fn(...args) {
-    const diff = Math.floor(performance.now() - start)
-    console.log([{ "t": diff, inputs: [...args] }])
+function promiseAll(functions) {
+    return new Promise((resolve, reject) => {
+        const result = []
+        let bajarildi = 0
+        functions.forEach((item, index) => {
+            item().then(res => {
+                result[index] = res
+                bajarildi++
+                if (bajarildi === functions.length) {
+                    resolve(result)
+                }
+            }
+            ).catch(() => reject("Error"))
+        });
+    })
 }
 
-function debounce(fn, t) {
-    let timer
-    return function (...args) {
-        clearTimeout(timer)
 
-        timer = setTimeout(() => {
+const functions = [
+    () => new Promise(resolve => setTimeout(() => resolve(4), 50)),
+    () => new Promise(resolve => setTimeout(() => resolve(10), 150)),
+    () => new Promise(resolve => setTimeout(() => resolve(16), 100))
+]
 
-            fn(...args)
-
-        }, t)
-    }
-}
-
-const log = debounce(fn, 50)
-setTimeout(() => {
-    log(2)
-}, 50)
-
-setTimeout(() => {
-    log(3)
-}, 75)
+promiseAll(functions).then(res => console.log(res)).catch(err => console.log(err))
