@@ -1,21 +1,49 @@
-async function fn(n) {
-    await new Promise(res => setTimeout(res, 100))
-    return n * n
-}
+class TimeLimitedCache {
+    constructor() {
+        this.cache = new Map()
+    }
 
-const t = 50
-const start = performance.now()
+    set(key, value, duration) {
+        const item = this.cache.get(key)
+        const exists = Boolean(item) && item.duration >= Date.now()
 
+        this.cache.set(key, { value, duration: Date.now() + duration })
+        return exists
+    }
 
-function timeLimit(fn, t) {
+    get(key) {
+        const value = this.cache.get(key)
+        if (value && value.duration >= Date.now()) {
+            return value.value
+        }
 
-    return async function (...args) {
-        return Promise.race([fn(...args), new Promise((_, reject) => setTimeout(() => reject("Time Limit Exceeded"), t))])
+        return -1
+    }
+
+    count() {
+        let c = 0
+        for (let [_, item] of this.cache.entries()) {
+            if (item.duration >= Date.now()) {
+                c++
+            }
+        }
+
+        return c
     }
 }
 
-const limited = timeLimit(fn, t)
 
-limited(5)
-    .then(res => console.log({ "resolved": res, "time": Math.floor(performance.now() - start) }))
-    .catch(err => console.log({ "rejected": err, "time": Math.floor(performance.now() - start) }))                              
+const cache = new TimeLimitedCache()
+cache.set(1, 42, 100)
+setTimeout(() => {
+    console.log(cache.get(1))
+}, 50)
+setTimeout(() => {
+
+    console.log(
+        cache.count()
+    )
+}, 50);
+setTimeout(() => {
+    console.log(cache.get(1))
+}, 150)
