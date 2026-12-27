@@ -1,12 +1,7 @@
-function chunk(arr, size) {
-    const result = []
-    while (arr.length !== 0) {
-        result.push(arr.splice(0, size))
-    }
+Array.prototype.last = function () {
+    return this.length ? this.reverse()[0] : -1
+};  
 
-    return result
-}
 
-arr = [1,9,6,3,2], size = 3
+console.log([1, 2, 3].last())
 
-console.log(chunk(arr , size))
