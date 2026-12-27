@@ -1,7 +1,27 @@
-Array.prototype.last = function () {
-    return this.length ? this.reverse()[0] : -1
-};  
+function fn(item) {
+    return String(item[0])
+}
 
+Array.prototype.groupBy = function (fn) {
+    const cache = {}
 
-console.log([1, 2, 3].last())
+    for (let item of this) {
+        const res = fn(item)
+        if (!cache[res]) {
+            cache[res] = [item]
+        } else {
+            cache[res].push(item)
+        }
+    }
 
+    return cache
+}
+
+const arr = [
+    [1, 2, 3],
+    [1, 3, 5],
+    [1, 5, 9]
+]
+console.log(
+    arr.groupBy(fn)
+)
