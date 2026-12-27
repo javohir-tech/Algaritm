@@ -1,26 +1,28 @@
-function join(arr1, arr2) {
-    const obj = {}
+const arr = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
+const n = 0
 
-    for (let item of arr1) {
-        obj[item.id] = item
-    }
-
-    for (let item of arr2) {
-        if (obj[item.id]) {
-            obj[item.id] = { ...obj[item.id], ...item }
-        }else{
-            obj[item.id] = item
+function flat(arr, n) {
+    let arguemnt = arr
+    let res = []
+    for (let i = 0; i < n; i++) {
+        res = []
+        for (let j = 0; j < arguemnt.length; j++) {
+            if (Array.isArray(arguemnt[j])) {
+                res.push(...arguemnt[j])
+            } else {
+                res.push(arguemnt[j])
+            }
         }
+
+        arguemnt = res
     }
 
-    return Object.values(obj)
+    return res.length ? res : arguemnt
 }
-const arr1 = [
-    { "id": 1, "x": 2, "y": 3 },
-    { "id": 2, "x": 3, "y": 6 }
-]
-const arr2 = [
-    { "id": 2, "x": 10, "y": 20 },
-    { "id": 3, "x": 0, "y": 0 }
-]
-console.log(join(arr1, arr2))
+
+// const res = [1, 2, 3, 4 , [1, 3, 4]]
+// console.log(...res)
+
+console.log(
+    flat(arr, n)
+)
