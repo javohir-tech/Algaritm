@@ -1,28 +1,26 @@
-const arr = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
-const n = 0
+function compactObject(obj) {
 
-function flat(arr, n) {
-    let arguemnt = arr
-    let res = []
-    for (let i = 0; i < n; i++) {
-        res = []
-        for (let j = 0; j < arguemnt.length; j++) {
-            if (Array.isArray(arguemnt[j])) {
-                res.push(...arguemnt[j])
-            } else {
-                res.push(arguemnt[j])
+    if (Array.isArray(obj)) {
+        let res = []
+        for (let item of obj) {
+            if (item) {
+                res.push(compactObject(item))
+            }
+        }
+        return res
+    } else if (typeof obj === "object" && obj !== null) {
+        let res = {}
+        for (let item in obj) {
+            if (obj[item]) {
+                res[item] = compactObject(obj[item])
             }
         }
 
-        arguemnt = res
+        return res
     }
 
-    return res.length ? res : arguemnt
+    return obj
 }
 
-// const res = [1, 2, 3, 4 , [1, 3, 4]]
-// console.log(...res)
-
-console.log(
-    flat(arr, n)
-)
+const obj = { "a": null, "b": [false, 1] }
+console.log(compactObject(obj))
