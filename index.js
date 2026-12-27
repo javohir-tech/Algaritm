@@ -1,27 +1,6 @@
-function fn(item) {
-    return String(item[0])
+function sortBy(arr, fn) {
+    return arr.sort((a, b) => fn(a) - fn(b))
 }
 
-Array.prototype.groupBy = function (fn) {
-    const cache = {}
-
-    for (let item of this) {
-        const res = fn(item)
-        if (!cache[res]) {
-            cache[res] = [item]
-        } else {
-            cache[res].push(item)
-        }
-    }
-
-    return cache
-}
-
-const arr = [
-    [1, 2, 3],
-    [1, 3, 5],
-    [1, 5, 9]
-]
-console.log(
-    arr.groupBy(fn)
-)
+const arr = [{"x": 1}, {"x": 0}, {"x": -1}], fn = (d) => d.x
+console.log(sortBy(arr , fn))
